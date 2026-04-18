@@ -1,0 +1,116 @@
+services:
+  # Windows Server 2022 GUI 1
+  win2022-1:
+    image: dockurr/windows
+    container_name: win2022-1
+    environment:
+      VERSION: "2022"       
+      RAM_SIZE: "4G"      
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8001:8006" 
+      - "3381:3389" 
+    volumes:
+      - ./data/win2022-1:/storage
+      - /home/kube/container/win-os-container/win-offline/ISO/win2022-eval.iso:/custom.iso:ro
+    networks:
+      win-net:
+        ipv4_address: 192.168.50.101
+    restart: always
+
+  # Windows Server 2022 GUI 2
+  win2022-2:
+    image: dockurr/windows
+    container_name: win2022-2
+    environment:
+      VERSION: "2022"       
+      RAM_SIZE: "4G"      
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8002:8006" 
+      - "3382:3389" 
+    volumes:
+      - ./data/win2022-2:/storage
+      - /home/kube/container/win-os-container/win-offline/ISO/win2022-eval.iso:/custom.iso:ro
+    networks:
+      win-net:
+        ipv4_address: 192.168.50.102
+    restart: always
+
+  # Windows 11 LTSC 1
+  win11-ltsc-1:
+    image: dockurr/windows
+    container_name: win11-ltsc-1
+    environment:
+      VERSION: "11l"
+      RAM_SIZE: "8G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "3311:3389"
+    volumes:
+      - ./data/win11-ltsc-1:/storage
+      - /home/kube/container/win-os-container/win-offline/ISO/win11x64-enterprise-ltsc-eval.iso:/custom.iso:ro
+    networks:
+      win-net:
+        ipv4_address: 192.168.50.11
+    restart: always
+
+  # Windows 11 LTSC 2
+  win11-ltsc-2:
+    image: dockurr/windows
+    container_name: win11-ltsc-2
+    environment:
+      VERSION: "11l"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8012:8006"
+      - "3312:3389"
+    volumes:
+      - ./data/win11-ltsc-2:/storage
+      - /home/kube/container/win-os-container/win-offline/ISO/win11x64-enterprise-ltsc-eval.iso:/custom.iso:ro
+    networks:
+      win-net:
+        ipv4_address: 192.168.50.12
+    restart: always
+
+  # Windows 11 LTSC 3
+  win11-ltsc-3:
+    image: dockurr/windows
+    container_name: win11-ltsc-3
+    environment:
+      VERSION: "11l"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8013:8006"
+      - "3313:3389"
+    volumes:
+      - ./data/win11-ltsc-3:/storage
+      - /home/kube/container/win-os-container/win-offline/ISO/win11x64-enterprise-ltsc-eval.iso:/custom.iso:ro
+    networks:
+      win-net:
+        ipv4_address: 192.168.50.13
+    restart: always
+
+networks:
+  win-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.50.0/24

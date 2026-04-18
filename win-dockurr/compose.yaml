@@ -1,0 +1,221 @@
+services:
+  # Windows Server 2025 Core
+  win2025-core:
+    image: dockurr/windows
+    container_name: win2025-core
+    environment:
+      VERSION: "2025"     # ระบุเวอร์ชัน (ตาม Value https://hub.docker.com/r/dockurr/windows)
+      EDITION: "core"     # บังคับเลือกรุ่น Core ไม่มี GUI
+      RAM_SIZE: "2G"      # แรม 2-4GB ก็รัน Core ได้
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8001:8006" # noVNC
+      - "3381:3389" # rdp Docker:admin
+    volumes:
+      - ./data/win2025-core:/storage
+    restart: always
+
+  # Windows Server 2022 Core
+  win2022-core:
+    image: dockurr/windows
+    container_name: win2022-core
+    environment:
+      VERSION: "2022"
+      EDITION: "core"
+      RAM_SIZE: "2G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8002:8006"
+      - "3382:3389"
+    volumes:
+      - ./data/win2022-core:/storage
+    restart: always
+
+  # Windows Server 2019 Core
+  win2019-core:
+    image: dockurr/windows
+    container_name: win2019-core
+    environment:
+      VERSION: "2019"
+      EDITION: "core"
+      RAM_SIZE: "2G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8003:8006" 
+      - "3383:3389" 
+    volumes:
+      - ./data/win2019-core:/storage
+    restart: always
+
+  # Windows Server 2025 GUI
+  win2025:
+    image: dockurr/windows
+    container_name: win2025
+    environment:
+      VERSION: "2025"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8004:8006"
+      - "3384:3389"
+    volumes:
+      - ./data/win2025:/storage
+    restart: always
+
+  # Windows Server 2022 GUI
+  win2022:
+    image: dockurr/windows
+    container_name: win2022
+    environment:
+      VERSION: "2022"       
+      RAM_SIZE: "4G"      
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8005:8006" 
+      - "3385:3389" 
+    volumes:
+      - ./data/win2022:/storage
+    restart: always
+
+  # Windows Server 2019 GUI
+  win2019:
+    image: dockurr/windows
+    container_name: win2019
+    environment:
+      VERSION: "2019"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8007:8006" 
+      - "3387:3389" 
+    volumes:
+      - ./data/win2019:/storage
+    restart: always
+
+  # Windows 11 Pro
+  win11-pro:
+    image: dockurr/windows
+    container_name: win11-pro
+    environment:
+      VERSION: "11"
+      RAM_SIZE: "4G" 
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8011:8006"
+      - "3311:3389"
+    volumes:
+      - ./data/win11-pro:/storage
+    restart: always
+
+  # Windows 11 LTSC
+  win11-ltsc:
+    image: dockurr/windows
+    container_name: win11-ltsc
+    environment:
+      VERSION: "11l"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8012:8006"
+      - "3312:3389"
+    volumes:
+      - ./data/win11-ltsc:/storage
+    restart: always
+
+  # Windows 10 Pro
+  win10-pro:
+    image: dockurr/windows
+    container_name: win10-pro
+    environment:
+      VERSION: "10"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8013:8006"
+      - "3313:3389"
+    volumes:
+      - ./data/win10-pro:/storage
+    restart: always
+
+  # Windows 10 LTSC
+  win10-ltsc:
+    image: dockurr/windows
+    container_name: win10-ltsc
+    environment:
+      VERSION: "10l"
+      RAM_SIZE: "4G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8014:8006"
+      - "3314:3389"
+    volumes:
+      - ./data/win10-ltsc:/storage
+    restart: always
+
+  # Windows 7 Ultimate
+  win7-ult:
+    image: dockurr/windows
+    container_name: win7-ult
+    environment:
+      VERSION: "7u"
+      RAM_SIZE: "2G"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8015:8006"
+      - "3315:3389"
+    volumes:
+      - ./data/win7-ult:/storage
+    restart: always
+
+  # Windows XP Professional
+  winxp-prof:
+    image: dockurr/windows
+    container_name: winxp-prof
+    environment:
+      VERSION: "xp"
+      RAM_SIZE: "1G" 
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8016:8006"
+      - "3316:3389"
+    volumes:
+      - ./data/winxp-prof:/storage
+    restart: always
+
+# docker compose up -d win11-pro winxp-pro > run แค่ win11และwinxp
